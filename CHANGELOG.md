@@ -4,6 +4,32 @@
 
 ## 0.3.x 系列
 
+### 0.3.4-alpha.99 — 2026-11-30（已發布）
+
+**狀態：** Windows／Android 已由本機正式流程共同建置並公開發布；實際建置來源 `12a4bf5a35287a13d60b9199096054b1919eda62`，發布器核對歷史 Tag／Release 後分配 Build 99。
+
+**新增**
+- Android 遠端操作請求使用獨立高重要性通知頻道，支援系統 heads-up 畫面彈出提醒，並提供通知頻道設定快捷入口；仍須裝置主人查看、明確同意或拒絕，沒有自動批准、強制覆蓋或全螢幕 Intent。
+
+**優化**
+- Android 手機螢幕 JPEG 預覽採獨立影像子樹更新，不再逐幀重建整個觀看頁；使用封包視圖減少重複複製，保留影像完整性、512 KiB 上限和既有設定。
+- 重用最多兩個按需工作的 JPEG 編碼執行緒，使用無積壓佇列並於閒置時退場，釋放硬體 Buffer、Bitmap 和縮放影像；保留一次 OEM 編碼器停滯時的復原空間。
+- 不降低原有攝影機目標 30 FPS、JPEG 品質 52、960 px 預覽長邊、控制／觀看預覽節奏或可選畫質；不新增付費服務。
+
+**除錯**
+- 原生 PiP 依有效的遠端解碼影格或 JPEG 尺寸計算比例，直式來源以直式視窗呈現、橫式來源以橫式呈現；首幀未就緒時暫緩進入，重新連線時清除舊尺寸，等比例畫質變化避免重複縮放；修正相同比例更新造成進行中的原生 PiP 啟用結果失效的競態，並新增來源回歸檢查。
+- 同步 Python、Flutter、Windows 安裝器、預設 build-info、版號及升級相容性測試；保留 Windows 獨立觀看視窗與 Android v2 原簽章和更新入口。
+
+**驗證與限制**
+- `BUILD_ALL_LOCAL.bat --worker` 正式流程通過 Python 語法、Ruff、pip check、450 項 pytest（另 2 subtests，1 項依賴套件棄用警告）、Flutter analyze、80 項 Flutter 測試（另 2 項 live 測試未執行）、Kotlin／Manifest／lintRelease、Windows 四 EXE smoke、線上及離線 Setup、Payload ZIP、原 v2 簽章 APK 與草稿資產 SHA-256 核對。完整日誌為 `local-release-20261130-023619.log`，本機清單為 `dist/build-99-verified.json`。
+- APK 保留 Package ID `app.deskonect.deskonect_android.v2`、原憑證 SHA-256 `4dbfc50a4219aea08410c6cd0ac9b72b5257782e7b0147fe2687ebec528917e4`、versionCode 99、versionName `0.3.4-alpha.99`；主要與相容 APK 位元相同。共同 `v0.3.4-preview.99` 與舊版 `v0.2.0-android.99` 均已公開，主要版為 GitHub latest。
+- 本機清單與 GitHub 資產 SHA-256 逐一相符：Windows 線上 Setup `6fb82a9c481284f6dbe81147e72b622ca8c9e9e23570dd04a7aa6886a6992b15`；離線更新 Setup `058fd2f8e08c50c6157274cd9142c71c7a2aef78ad0be8d5216366ae69ccb949`；Payload ZIP `b1ebdbbb466bbb4c7b351fe75a9934fe02b3af644058ab806c43e395668b69f0`；主要與相容 APK `471185cd341d08db53c03143fcb54ae50194662c507f851fc0946fb7e7bc10b3`。
+- Android 通知是否實際彈出仍受系統權限、勿擾模式及 HyperOS 設定限制；不繞過系統或使用者同意。PiP 已在系統小視窗內時跨直橫方向變換仍受平台限制。
+- Redmi／POCO 降溫、耗電、流暢度、真實 PiP／通知、跨網、登入、硬體相機及實機原地升級仍需實測，不以靜態檢視或模擬測試冒稱驗收。Windows 同步建置，不宣稱有新的 Windows 功能。
+- [Windows／Android Build 99](https://github.com/rray1003/Deskonect-Updates/releases/tag/v0.3.4-preview.99) · [舊 Android v2 相容入口](https://github.com/rray1003/Deskonect-Updates/releases/tag/v0.2.0-android.99)
+
+
+
 ### 0.3.3-alpha.98 — 2026-11-24（已發布）
 
 **狀態：** Windows／Android 已由本機正式流程共同建置並公開發布；實際建置來源 `9f593ee898570a7856cacfff678f6e5b9cd9dd2a`，發布器核對歷史 Tag／Release 後分配 Build 98。
@@ -60,6 +86,7 @@
 - OpenCV 原型於 1152×1536 靜態照片先前曾量測約 0.44–0.51 秒／張，這不是即時串流 FPS；IAT 尚未以真實權重測試，Redmi／POCO 真實音訊路由與 MSI 相機畫質均未驗收。
 - 實體手機、另一台 Windows 的安裝／App 內升級、Google 真實登入、跨網媒體／控制、PiP、耗電與長時間運作尚未實機驗收。Windows 安裝檔尚無 Authenticode。保持零額外費用、既有 Android v2 簽章／Package ID、舊版更新相容 Tag 和全部歷史版本紀錄。
 - [Windows／Android Build 97](https://github.com/rray1003/Deskonect-Updates/releases/tag/v0.3.2-preview.97) · [舊 Android v2 相容入口](https://github.com/rray1003/Deskonect-Updates/releases/tag/v0.2.0-android.97)
+
 
 
 ### 0.3.1-alpha.96 — 2026-11-22（已發布）
