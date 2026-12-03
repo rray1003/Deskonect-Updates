@@ -4,6 +4,39 @@
 
 ## 0.3.x 系列
 
+### 0.3.4-alpha.100 — 2026-12-04（已發布）
+
+**狀態：** Windows／Android 已由本機正式流程共同建置並公開發布；來源 `ed39fed9989ed0bc8d2da4024c37baede7d3a723`，發布器核對全部歷史 Tag／Release 後分配十進位 Build 100。使用者於知悉真機缺口後追加指示發布；下列真機項目仍未驗收，不標記為通過。
+
+**新增**
+- 無獨立新功能；新增裝置接聽狀態判斷及回歸測試以修正既有功能。
+
+**優化**
+- 手動刷新、返回前景與切換裝置頁時強制查詢，正常列表刷新快取縮短為 45 秒；無人使用時維持既有心跳，避免增加固定高頻輪詢。
+- Android／Windows 在既有已簽章的手機連線邀請等待期間，最多補發兩次 RTDB 喚醒提示，不在無觀看者時增加流量。Windows 保留有限喚醒工作的參照，連線收到回覆或結束時取消並回收。
+- 暫時性 Firebase 查詢故障不直接切斷已授權觀看；連續三次查詢失敗則停止，仍保留原有會話上限和明確撤銷的處理。
+
+**除錯**
+- Android 裝置清單區分本機接聽、已回報在線、曾啟用但狀態待確認與未收到回報，不再把過期心跳等同「未分享」。
+- 原生前景攝影機服務實際成功進入 foreground 後才發布接聽狀態；回到前景時二次確認服務是否失去，並重新檢查登入／分享生命週期、使用者停止及 Activity 狀態後才嘗試恢復。
+- 本機狀態寫入與列表讀取分開；舊登入世代或裝置 ID 的排隊同步不得執行，短暫雲端狀態寫入錯誤不應停止本機接聽。
+- 修正列表快取來源回歸測試的過時字串；增加三位數十進位 Build、原生服務確認及有限喚醒任務清理的來源／版本測試。
+
+**驗證與限制**
+- `BUILD_ALL_LOCAL.bat --worker` 正式流程通過 pip check、全部追蹤 Python 語法、全專案 Ruff、460 項 pytest／2 subtests、Flutter analyze、84 項 Flutter 測試（2 項 opt-in live 預設跳過）、Kotlin／Manifest／lintRelease、四個 Windows EXE smoke、線上／離線 Setup、Payload ZIP、原簽章 APK 與五項草稿資產 SHA-256 核對。先前同日已另行補跑兩項真實 Firebase 信令測試通過，兩次來源僅文件不同。
+- Lint 0 errors／21 warnings；保留 Starlette、Kotlin／Gradle 等棄用與實驗設定警告，未降低檢查。正式日誌 `local-release-20261204-023238.log`；本機清單 `dist/build-100-verified.json`。
+- APK 保留 Package ID `app.deskonect.deskonect_android.v2`、原憑證 SHA-256 `4dbfc50a4219aea08410c6cd0ac9b72b5257782e7b0147fe2687ebec528917e4`、versionCode 100、versionName `0.3.4-alpha.100`；主要／相容 APK 位元相同。
+- 共同 `v0.3.4-preview.100` 與舊 Android `v0.2.0-android.100` 均公開，前者為 GitHub latest；五項公開資產 digest／大小與本機相符，獨立 SHA-256／ZIP/APK CRC 通過，五條下載網址 HTTP 200。
+- SHA-256 `Deskonect-0.3.4-alpha.100-x64.exe`：`0bf8edfa6123ee091da23ecce377973643e712ea0fa3a1527cf84d03ec7a7435`。
+- SHA-256 `Deskonect-0.3.4-alpha.100-windows-payload.zip`：`2b020d234fbc3fa431561f6cdeafecef64dd4e4dc2c6d018eeadd0dd29d4d91b`。
+- SHA-256 `Deskonect-Setup-0.3.4-preview.100-x64.exe`：`5329e5bcca2d45465de6cb6a5b337fa6d21f6d72abb08ebc7f76689d6524738d`。
+- SHA-256 `Deskonect-0.3.4-alpha.100.apk`：`4d3e02c8cadfe9641b00770fd07ba700157a705a7eff4dd40f087ff8e43b4f1d`。
+- SHA-256 `Deskonect-Android-preview-v2.apk`：`4d3e02c8cadfe9641b00770fd07ba700157a705a7eff4dd40f087ff8e43b4f1d`。
+- **真機未驗收：** 兩台 Android／HyperOS 與 Windows 跨網媒體、前背景接聽及 FGS／雲端一致性、RTDB 中斷時既有串流、明確撤銷、硬體釋放、登入／裝置切換、PiP／收音／對講／螢幕分享／遠端操作／外觀、三位數 Build 安裝與自動更新。使用者本輪無法提供必要實體裝置；不將編譯或信令測試當成實機驗收。
+- Windows 安裝器未簽 Authenticode；跨網仍受 NAT 與零額外費用限制。不繞過 Android 權限／同意／背景限制，不更換 v2 簽章或 Package ID，不清除資料、不刪減功能、不新增付費服務。
+- [完整發布報告](docs/ALPHA100_RELEASE_REPORT.md) · [Windows／Android Build 100](https://github.com/rray1003/Deskonect-Updates/releases/tag/v0.3.4-preview.100) · [舊 Android v2 相容入口](https://github.com/rray1003/Deskonect-Updates/releases/tag/v0.2.0-android.100)
+
+
 ### 0.3.4-alpha.99 — 2026-11-30（已發布）
 
 **狀態：** Windows／Android 已由本機正式流程共同建置並公開發布；實際建置來源 `12a4bf5a35287a13d60b9199096054b1919eda62`，發布器核對歷史 Tag／Release 後分配 Build 99。
