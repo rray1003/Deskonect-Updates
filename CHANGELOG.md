@@ -2,6 +2,40 @@
 
 此檔自 **0.2.0-alpha.82** 起維護每次實際成功發布的內容。依 SemVer 分系列，**同一 minor 系列最新 Build 永遠置頂**；新的 minor／major 另開系列，舊系列不得刪除，移到下方或封存到 `docs/changelog/`（私人來源庫）並保留連結。每個版本固定按「新增／優化／除錯」分類，未做的項目明列「無」。只有兩端安裝檔皆完成發布並核對，才能列為「已發布」；未驗收的功能不得寫成已通過。
 
+## 0.4.x 系列
+
+### 0.4.0-alpha.101 — 2026-12-07（已發布）
+
+**狀態：** Windows／Android 已以 `cmd /d /c BUILD_ALL_LOCAL.bat --worker` 本機建置並共同發布，退出碼 0。實際來源 `a2aae326dbd634daf06f6d2843dd7d467fe5fc53`，包含指定交付來源與本輪實驗 Ruff 修復／發布驗收文件。共同 `v0.4.0-preview.101` 為 latest，舊 Android `v0.2.0-android.101` 同時公開。以 Build 100 實際來源 `ed39fed9989ed0bc8d2da4024c37baede7d3a723` 比對指定交付 `488d659704d8703ae1f88a88ba85344a45dff84b`，共 102 筆提交／139 個變更檔案，91 個位於獨立 `experiments/night_gpu/`。此輪發布正式產品更新；依使用者重新判定，連線初始化、ICE 傳輸、夜視處理與觀看介面生命週期屬重大功能階段升級，核心升至 0.4.0，第三段歸零；原有升級相容性不變。Build 101 由歷史 Tag／Release 自動分配；公開發布不代表實機驗收通過。
+
+**新增**
+- Windows／Android 攝影機觀看在實際首幀呈現前顯示連線進度動畫及階段；Android 顯示 ICE、雲端信令及首幀耗時，超過十秒顯示備援流程提醒，不把 SDP 或 ICE 連通冒稱畫面成功。
+- Windows WebRTC 相機與本機診斷加入有品質比較、速度門檻、定期稽核和失敗回退的低光候選引擎；原本已支援的引擎選擇仍保留。
+
+**優化**
+- Android 已簽署 SDP 的候選收集快速路徑、相容的 relay-only 意圖及既有 TURN 備援；Windows BUNDLE 合併 ICE transport，對不支援 BUNDLE 的舊邀請保留相容路徑。
+- 重疊已授權相機準備與 SDP 設定、renderer 與 TURN 設定、Windows DPAPI 身分與 ICE 工作；每輪有效邀請重用新鮮目錄查詢但逐一驗證簽名；主動連線初期最多 2.5 秒使用 250 ms 回覆查詢，之後回到 800 ms；過期清理仍定期執行。不增加待機高頻輪詢，不新增付費服務。
+- Windows 黑白／綠色夜視獨立亮度濾波、全彩來源細節恢復與浮點候選；CPU 分塊／平面並行及可用 OpenCV OpenCL 路徑依校準和數值門檻選擇，失敗回退。沒有 RTX 5090 或新 CUDA V4 產品支援聲明。
+
+**除錯**
+- 本輪未新增編碼器或改變協商編碼、解析度／FPS 目標；編碼與實際媒體品質仍待真機回歸。
+- Android 觀看 Windows 攝影機的畫質切換改以已簽署的新邀請重新連線，區分請求與實收解析度；保留 Android 鏡頭快速切換。
+- 修正實際繪製首幀前提早結束進度、renderer 並行初始化部分失敗及夜視歷史／色彩細節保護；整理正式產品例外邊界與匯入格式，保留品質稽核失敗時回退。
+- 同步版本、安裝器、更新入口及版本回歸測試；維持原 Android v2 簽章、Package ID、Windows AppId 和使用者資料。
+
+**驗證**
+- 正式流程：Python 語法／全庫 Ruff／pip check、505 pytest＋2 subtests（53.60 秒）、Flutter analyze 0 issues／90 tests（另 2 live opt-in skipped）、Kotlin／Manifest／lintRelease（0 errors、21 warnings）、clean PyInstaller／四 EXE smoke、兩種 Setup／payload ZIP、原簽章 APK 與版本檢查全部通過。1 個 Starlette 棄用警告保留。
+- 五項草稿／公開資產 digest、大小與本機相符；獨立重算 SHA-256、ZIP/APK CRC 通過；五條下載網址 HTTP 200。四 EXE 模組與 payload 無獨立 night_gpu 實驗。Android versionCode 101，versionName 0.4.0-alpha.101；Package ID、Windows AppId、原 v2 憑證保持不變，主要／相容 APK 位元相同。
+- 完整測試、限制、下載及 SHA-256 見 [Build 101 發布報告](docs/ALPHA101_RELEASE_REPORT.md)。日誌 `local-release-20261207-033449.log`；本機清單 `dist/build-101-verified.json`。未使用 GitHub Actions 建置或觸發 workflow。
+
+**限制**
+- 使用者於 2026-12-07 知悉 ADB 無實體手機後明確指示跳過實機驗收並繼續發布；以下實機門檻均保留為未驗收，不宣稱達成五秒／十秒或品質與成功率不退步。原驗收規範按 `docs/CAMERA_5_SECOND_CONNECTION_2026-12-05.md`、`docs/CAMERA_CONNECTION_FAST_PATH_2026-12-05.md` 及 `docs/CAMERA_QUALITY_GATE_2026-12-05.md` 保留待驗收項目：雙平台實機第一可視影格、正常情境約五秒／不超過十秒、成功率及原功能不退步；Windows 實際相機／編碼／WebRTC 持續畫質與 FPS、移動人物、暗部、色彩及稽核負載。離線處理容量、模擬計時不是串流實測；本次依最新明確指示發布，不代表實機驗收通過。
+- `experiments/night_gpu/` 的凍結 CPU/V2、CUDA/OpenCL V3/V4、硬體量測、私人素材、遊戲測試及依賴均保持獨立，禁止整合或打包。V4 第二輪實體複驗見 `experiments/night_gpu/V4_RETEST_REPORT.md`：GPU-001 已通過實體修復複驗，惟 Auto 長時恢復、極暗畫質及實際遊戲等門檻未完整通過，整體仍 NOT ACCEPTED；不納入正式產品。
+- 保留零額外費用、簽名信令及授權、原解析度／幀率目標、對講、PiP、背景接聽及舊版升級路徑；不因效能目標降低安全、畫質或功能。
+
+
+
+
 ## 0.3.x 系列
 
 ### 0.3.4-alpha.100 — 2026-12-04（已發布）
