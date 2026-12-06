@@ -4,6 +4,34 @@
 
 ## 0.4.x 系列
 
+### 0.4.1-alpha.102 — 2026-12-07（已發布）
+
+**狀態：** Windows／Android 由 `cmd /d /c BUILD_ALL_LOCAL.bat --worker` 本機正式流程重建並公開發布，退出碼 0。來源 `6322f581f709d017527defc9063e2cdd0b81a483`；共同 `v0.4.1-preview.102` 為 latest，舊 Android `v0.2.0-android.102` 同時公開。
+
+**新增**
+- 正式產品 package 納入指定 GPU V4、本機授權開關與 CPU／Auto／Eco／Conservative／Balanced／Detail／Ultra；觀看設定回報實際運算裝置、後端、授權、強度、處理容量、接收 FPS 與協商編碼，無可靠 GPU 利用率時顯示未知。
+
+**優化**
+- PR #6 的 Windows 響應式裝置卡、搜尋／分類、長頁捲動、工具列換行及雙平台核准十套配色；GPU 設定資訊隨寬度換行與可捲動。狀態更新不重建未改變的強度按鈕，保留焦點。
+- per-sender H264 增強影像依接收端回饋上限 6 Mbps；保留起始碼率、低速／不支援回退、原 VP8 及音訊。
+
+**除錯**
+- ICE、DTLS、信令未回覆與逾時不再因有音訊 sender 而被誤判為音訊不相容；僅具明確 audio 媒體協商證據才採純影像相容重連。
+- Intel 內顯最高 Conservative 的 UI/session/processor 守門；手動模式八秒觀察、處理容量嚴格低於 20 FPS 才降級，保留所有原有功能。
+- 補齊 CuPy 動態原生模組及標準庫，封裝驗證須真正匯入 GPU runtime 與建立 UI 控制項；原有大小與原簽章門檻保留。
+
+**驗證**
+- 正式流程：所有追蹤 Python 語法／全庫 Ruff／pip check、581 pytest＋2 subtests（58.08 秒）、Flutter analyze 0 issues／107 tests（2 live opt-in skipped）、Kotlin／Manifest／lintRelease（0 errors、21 warnings）、clean PyInstaller／四 EXE smoke、兩種 Setup／payload、原簽章 APK 全部通過。保留 1 個 Starlette 棄用警告與 CUDA_PATH 警告，不掩蓋警告。
+- Frozen RTX 4060 六種與 Intel UHD 三種選擇實際運算、Intel Balanced 鎖定、撤銷回退 CPU 全通過。三個 Windows app/CLI/agent PYZ 核對正式 GPU／編碼／狀態模組與 exact V4 SOURCE；三個 Android ABI 均含 GPU 控制／狀態與 processing 協定。Payload 244718370 bytes，低於既有 250000000 bytes 門檻，無 experiments 內容。
+- Android 保留原 v2 憑證、Package ID，versionCode 102、versionName 0.4.1-alpha.102；主要／固定相容 APK 位元相同。五項草稿及公開 digest／大小與本機一致，獨立 SHA-256、ZIP/APK CRC 通過，五條下載網址 HTTP 200。Windows AppId 及原更新入口保留。
+- 私人與公開日誌同步，完整 SHA-256、來源、下載與證據見 [Build 102 發布報告](docs/ALPHA102_RELEASE_REPORT.md)。日誌 local-release-20261207-051204.log；本機 dist/build-102-verified.json。
+
+**限制**
+- 使用者在已知先前實機缺口下明確指定 0.4.1-alpha.102 建置及發布；實體 Android／HyperOS、實際相機跨網首幀、持續畫質／FPS、PiP／背景／音訊硬體、雙觀看者、安裝與 App 內升級仍未驗收。未宣稱五秒／十秒、4K／144 FPS 或完整 V4 品質／壓力矩陣達標。
+- Windows 無 Authenticode；無可靠 GPU 利用率時顯示未知。保留本機 GPU opt-in、Intel Conservative 上限、手動嚴格低於 20 FPS 降級、原畫質／音訊與授權。未新增付費服務。
+- 建置及測試全部本機執行。版本提交觸發的 GitHub 自動 Dependabot graph 作業 47702373891 已取消，不停用安全設定；未使用 Actions 建置安裝檔。
+
+
 ### 0.4.0-alpha.101 — 2026-12-07（已發布）
 
 **狀態：** Windows／Android 已以 `cmd /d /c BUILD_ALL_LOCAL.bat --worker` 本機建置並共同發布，退出碼 0。實際來源 `a2aae326dbd634daf06f6d2843dd7d467fe5fc53`，包含指定交付來源與本輪實驗 Ruff 修復／發布驗收文件。共同 `v0.4.0-preview.101` 為 latest，舊 Android `v0.2.0-android.101` 同時公開。以 Build 100 實際來源 `ed39fed9989ed0bc8d2da4024c37baede7d3a723` 比對指定交付 `488d659704d8703ae1f88a88ba85344a45dff84b`，共 102 筆提交／139 個變更檔案，91 個位於獨立 `experiments/night_gpu/`。此輪發布正式產品更新；依使用者重新判定，連線初始化、ICE 傳輸、夜視處理與觀看介面生命週期屬重大功能階段升級，核心升至 0.4.0，第三段歸零；原有升級相容性不變。Build 101 由歷史 Tag／Release 自動分配；公開發布不代表實機驗收通過。
