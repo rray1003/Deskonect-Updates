@@ -4,6 +4,28 @@
 
 ## 0.4.x 系列
 
+### 0.4.1-alpha.104 — 2026-12-08（已發布）
+
+**狀態：** 共同 `v0.4.1-preview.104` 為 latest，Android 相容 `v0.2.0-android.104` 同時公開。
+
+**新增**
+- GPU 既有診斷新增 Windows PDH/DXGI 只讀採樣；無可靠的本程序引擎值或裝置名稱不唯一時顯示未知。不是整卡利用率或 CUDA 核心忙碌率。新增 H.264 編碼器內部耗時與碼率遙測、攝影機讀取及夜視階段時間；Android 將既有診斷資訊收合。
+
+**優化**
+- 匯入 Gemini Neon v19 的正式 V4 多尺度／高階 CUDA 品質候選；CPU 色度兩通道可並行處理、攝影機單影格預讀、品質守門場景遲滯。未證明各級畫質收益或 RTX 5090 實測達標。
+- Windows 高解析度嘗試 MJPG 擷取，保留實收解析度及 FPS 限制，不宣稱支援 4K；既有 H.264 頻寬回饋與碼率上限保持不變。
+- 連線狀態事件等待與階段記錄；保留原本 45 秒健康 SSE、5 秒不健康 SSE、300 秒配額限制，避免加倍背景流量。
+
+**除錯**
+- Android 截圖預覽首幀以實際解碼與 post-frame callback 判定，取消殘留超時提示。
+- Windows 手機螢幕觀看保留正常 RTP，無首幀時可交替使用另一次簽署的純 SCTP JPEG 預覽相容路徑；必須通過既有來源端授權，不能啟動未授權的系統投影／預覽。每次最多一個 JPEG 解碼工作。
+- 修正 CPU executor 鎖內釋放、真正的串行／並行對照、GPU 遙測誤標及模糊比對；更新受改動的首幀、超時回歸條件，保留進階診斷中的原始計時。
+
+**驗證與限制**
+- 正式 `cmd /d /c BUILD_ALL_LOCAL.bat --worker`（含 --publish）成功，二進位來源 `db6224a94fba6b2c11862294d77809af55282ade`。正式 pytest：625 passed, 1 warning, 2 subtests passed in 84.44s (0:01:24)；Ruff、pip check、Flutter analyze、108 Flutter tests（2 live opt-in skipped）、Kotlin／Manifest／release lint 通過（0 errors、21 warnings）。frozen CUDA／OpenCL、Intel 強度限制、撤銷授權 CPU 回退、GPU UI 控制項 smoke、H264／VP8 合成影音與真實 RTDB 簽署 signaling 通過。本機 Windows 103→候選104 離線升級與安裝後 smoke 通過，身分檔雜湊保持一致。
+- 使用者於揭露缺口後指示跳過 Android／第二台 Windows 實機驗收，再明確要求建置並發布。Android 首幀／轉圈、Windows 觀看手機正常／相容路徑、PiP、實體遠端操作授權、真實攝影機讀取與 CPU 並行降噪、收音對講、跨網畫質／FPS／延遲、Android／HyperOS 安裝升級及 App 內自動更新仍未驗收。Windows 人工視覺／新版診斷 UI 未完成；computer-use 兩次無法啟用候選視窗，不能將不可靠畫面算作驗收。Windows 安裝包與 EXE 無 Authenticode。
+- 完整下載與 SHA-256 見 [Build 104 發布報告](docs/ALPHA104_RELEASE_REPORT.md)。保留歷史版本、授權及零額外費用要求，獨立實驗不打包。
+
 ### 0.4.1-alpha.103 — 2026-12-08（已發布）
 
 **狀態：** 共同 `v0.4.1-preview.103` 為 latest，Android v2 相容 `v0.2.0-android.103` 同時公開。
