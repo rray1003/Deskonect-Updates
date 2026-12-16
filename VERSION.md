@@ -2,7 +2,7 @@
 
 <!-- 下方區塊是本專案版本的唯一設定來源；發布器會解析它。改功能版本時只改此處，Build 號由發布器分配。 -->
 ```deskonect-version
-version=0.4.4
+version=0.4.5
 channel=alpha
 historical_build_floor=80
 ```
@@ -16,16 +16,16 @@ historical_build_floor=80
 - 第三段是**相容功能版本**，相當於原本的 MINOR；新增相容功能時遞增，序列是 `0,1,2,...,9,10,11`，**不使用十六進位**。
 - `-alpha.<Build>`、`-beta.<Build>` 的 Build 是**除錯／修訂版次**，相當於原本的 PATCH；每一次正式發布都由全部歷史 Tag／Release 取最大 Build + 1，跨 Windows／Android 共用，**十進位、不歸零、不重複**。單純除錯／小幅優化不增加第二、第三段，但仍必須增加 Build；新增功能發布也增加 Build。
 - Alpha → Beta 須符合測試與階段驗收條件。正式發布 **1.0.0** 後，恢復標準 MAJOR.MINOR.PATCH 且對外版號不附 Build；Android 內部 versionCode 仍須遞增以維持更新安全性。
-- 目前已公開 `0.4.4-alpha.107`，二進位來源 `984d203d24eda490bfebb0a0efeb42c2741a87f8`；共同 `v0.4.4-preview.107`、Android 相容 `v0.2.0-android.107` 已公開。
-- Build 107 已由正式本機雙平台入口發布；後續仍由全部歷史 Tag／Release 最大 Build + 1 分配，不重用。
+- 目前已公開 `0.4.5-alpha.108`，二進位來源 `7e305051447710ef748cc60a3d28f61d46f98568`；共同 `v0.4.5-preview.108`、Android 相容 `v0.2.0-android.108` 已公開。
+- Build 108 已由正式本機雙平台入口發布；後續仍由全部歷史 Tag／Release 最大 Build + 1 分配，不重用。
 
 ## 版本與建置號
 
 - `version` 採 `X.Y.Z` 十進位格式。Alpha／Beta 的 `0.Y.Z` 中，Y 是重大階段，Z 是相容功能；除錯修訂由尾碼 Build 承擔。到 1.0.0 正式版才恢復標準 SemVer MAJOR.MINOR.PATCH。已發布的版本不得覆寫。
-- `channel` 可為 `alpha`、`beta`、`rc` 或 `stable`。開發版顯示為 `<核心版號>-<channel>.<十進位 Build>`；正式 `stable` 對外僅顯示 `1.0.0` 等標準 SemVer，不附 Build 後綴。內部 Build／Android versionCode 仍維持單調遞增。已發布 `0.4.4-alpha.107`，Build 107 為最新公開版本；新增相容 P2P v3 攝影機增量候選交換，第三段遞增。
+- `channel` 可為 `alpha`、`beta`、`rc` 或 `stable`。開發版顯示為 `<核心版號>-<channel>.<十進位 Build>`；正式 `stable` 對外僅顯示 `1.0.0` 等標準 SemVer，不附 Build 後綴。內部 Build／Android versionCode 仍維持單調遞增。目前版本 `0.4.5-alpha`，Build 108 為最新公開版本；新增相容 PiP 手動方向設定，第三段遞增。連線與音訊修正同批整合。
 - 每次本機發布從**所有歷史 Release tag（含草稿與相容入口）**及 `historical_build_floor` 取最大 Build，再加一。Build 為跨 Windows／Android 共用、全域唯一且單調遞增的整數；Android `versionCode` 等於 Build，不能重設。`historical_build_floor=80` 是導入本規範前已核實的最大公開 Build／Android versionCode；往後不可調低。
-- 本版候選完整顯示版號為 `0.4.4-alpha.<Build>`。Windows Setup 的顯示版號、Android `versionName`、兩端主要 Release tag 與主要資產檔名都包含此值；Windows 數值型 `AppVersion` 為 `0.4.4.<Build>`，Android `versionCode=<Build>`。例如下一個 Build 會使用 `Deskonect-0.4.4-alpha.107-x64.exe` 和 `Deskonect-0.4.4-alpha.107.apk`（此處僅為示例）。
-- 同一 Build 的 Windows x64 與 Android 主要下載檔放在**同一個最新 Release**，標題標明 `Alpha | Windows x64 + Android`，資產檔名分別以 `.exe` 和 `.apk` 區分。為相容已安裝的 Windows 更新器，本候選共同 tag 暫用 `v0.4.4-preview.<Build>`；這個 `preview` 是舊更新協定識別字，產品通道仍由 `channel=alpha`、安裝檔版號與 Release 標題明確表示。正式版須先遷移更新協定，再移除此舊 tag 格式。
+- 本版完整顯示版號為 `0.4.5-alpha.<Build>`。Windows Setup 的顯示版號、Android `versionName`、兩端主要 Release tag 與主要資產檔名都包含此值；Windows 數值型 `AppVersion` 為 `0.4.5.<Build>`，Android `versionCode=<Build>`。本版使用 `Deskonect-0.4.5-alpha.108-x64.exe` 和 `Deskonect-0.4.5-alpha.108.apk`。
+- 同一 Build 的 Windows x64 與 Android 主要下載檔放在**同一個最新 Release**，標題標明 `Alpha | Windows x64 + Android`，資產檔名分別以 `.exe` 和 `.apk` 區分。為相容已安裝的 Windows 更新器，本候選共同 tag 暫用 `v0.4.5-preview.<Build>`；這個 `preview` 是舊更新協定識別字，產品通道仍由 `channel=alpha`、安裝檔版號與 Release 標題明確表示。正式版須先遷移更新協定，再移除此舊 tag 格式。
 - 已安裝的 Android 0.2.0 v2 更新器只辨識 `v0.2.0-android.<Build>` 的固定 APK 檔名，因此升版至 0.3.x 後，仍須發布這個舊版相容標籤和固定 APK 檔名，讓 Build 80～93 可升級。新版 Android 更新器能解析跨 minor 的 `v<version>-preview.<Build>` 共同 Release。Windows 相容資產是內含完整程式的離線更新包，供 App 內顯示下載進度後靜默安裝；第一次手動安裝的主要 Setup 仍是輕量網路安裝殼。兩者安裝同一 Build 的程式。Android 相容 APK 與主要 APK 內容相同。清除仍需使用的相容入口會中斷舊客戶端更新。相容標籤的 0.2.0 只是舊版更新協定識別；新版 APK 的身分、簽章與 versionCode 必須與共同 Release 相同。
 
 ## 發布規則
