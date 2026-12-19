@@ -1,13 +1,13 @@
 # Deskonect — Windows / Android Alpha 下載
 
-最新版：**Deskonect 0.4.7-alpha.111**（2026-12-19）。
+最新版：**Deskonect 0.4.7-alpha.112**（2026-12-20）。
 
-- [Windows x64 網路安裝程式](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.4.7-preview.111/Deskonect-0.4.7-alpha.111-x64.exe)
-- [Android v2 APK](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.4.7-preview.111/Deskonect-0.4.7-alpha.111.apk)
+- [Windows x64 網路安裝程式](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.4.7-preview.112/Deskonect-0.4.7-alpha.112-x64.exe)
+- [Android v2 APK](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.4.7-preview.112/Deskonect-0.4.7-alpha.112.apk)
 - [最新共同 Release](https://github.com/rray1003/Deskonect-Updates/releases/latest)
 - [完整更新日誌（自 Build 82 起保留每一版）](CHANGELOG.md)
 
-建議兩端一起更新。本版修正攝影機邀請重試通知漏接，詳見[發布報告](docs/ALPHA111_RELEASE_REPORT.md)。此次保留 Windows AppId、Android v2 簽章及舊版更新入口。Windows 安裝程式需要網路下載同版封裝。
+建議兩端一起更新。本版縮短 Windows 連線等待，修正電腦連手機的重試順序，詳見[發布報告](docs/ALPHA112_RELEASE_REPORT.md)。此次保留 Windows AppId、Android v2 簽章及舊版更新入口。Windows 安裝程式需要網路下載同版封裝。
 
 尚未驗收雙機串流、鏡頭與對講、PiP、觸控、跨網成功率、實機升級及正式環境同帳號移除與復原。Windows EXE 與安裝程式未提供 Authenticode 簽章。
 
