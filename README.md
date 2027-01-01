@@ -1,13 +1,13 @@
 # Deskonect — Windows / Android Alpha 下載
 
-最新版：**Deskonect 0.6.0-alpha.121**（2027-01-01）。
+最新版：**Deskonect 0.6.1-alpha.122**（2027-01-01）。
 
-- [Windows x64 網路安裝程式](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.6.0-preview.121/Deskonect-0.6.0-alpha.121-x64.exe)
-- [Android v2 APK](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.6.0-preview.121/Deskonect-0.6.0-alpha.121.apk)
+- [Windows x64 網路安裝程式](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.6.1-preview.122/Deskonect-0.6.1-alpha.122-x64.exe)
+- [Android v2 APK](https://github.com/rray1003/Deskonect-Updates/releases/download/v0.6.1-preview.122/Deskonect-0.6.1-alpha.122.apk)
 - [最新共同 Release](https://github.com/rray1003/Deskonect-Updates/releases/latest)
 - [完整更新日誌（自 Build 82 起保留每一版）](CHANGELOG.md)
 
-新增雙向 P2P 檔案總管。請只分享專用交換資料夾。詳見[發布報告](docs/ALPHA121_RELEASE_REPORT.md)。 Windows 網路安裝程式會下載同版封裝。
+新增 Windows 桌面控制，請在電腦端確認操作請求。詳見[發布報告](docs/ALPHA122_RELEASE_REPORT.md)。 Windows 網路安裝程式會下載同版封裝。
 
 尚未驗收雙機串流、鏡頭與對講、PiP、觸控、跨網成功率、實機升級及正式環境同帳號移除與復原。Windows EXE 與安裝程式未提供 Authenticode 簽章。
 

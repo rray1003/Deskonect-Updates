@@ -2,7 +2,7 @@
 
 <!-- 下方區塊是本專案版本的唯一設定來源；發布器會解析它。改功能版本時只改此處，Build 號由發布器分配。 -->
 ```deskonect-version
-version=0.6.0
+version=0.6.1
 channel=alpha
 historical_build_floor=80
 ```
@@ -16,16 +16,16 @@ historical_build_floor=80
 - 第三段是**相容功能版本**，相當於原本的 MINOR；新增相容功能時遞增，序列是 `0,1,2,...,9,10,11`，**不使用十六進位**。
 - `-alpha.<Build>`、`-beta.<Build>` 的 Build 是**除錯／修訂版次**，相當於原本的 PATCH；每一次正式發布都由全部歷史 Tag／Release 取最大 Build + 1，跨 Windows／Android 共用，**十進位、不歸零、不重複**。單純除錯／小幅優化不增加第二、第三段，但仍必須增加 Build；新增功能發布也增加 Build。
 - Alpha → Beta 須符合測試與階段驗收條件。正式發布 **1.0.0** 後，恢復標準 MAJOR.MINOR.PATCH 且對外版號不附 Build；Android 內部 versionCode 仍須遞增以維持更新安全性。
-- 目前已公開 `0.6.0-alpha.121`，二進位來源 `4ef0764b2f65c18a45ea3046cc6c9d12950d7cea`。共同發行版 `v0.6.0-preview.121` 為 Latest，Android 鏡像為 `v0.6.0-android.121`。
-- Build 121 已由 Windows 本機完成雙平台發布，詳見 [Build 121 發布報告](docs/ALPHA121_RELEASE_REPORT.md)。
+- 目前已公開 `0.6.1-alpha.122`，二進位來源 `08d297ad5f2cce13a8c608e70201e90f1960a4f1`。共同發行版 `v0.6.1-preview.122` 為 Latest，Android 鏡像為 `v0.6.1-android.122`。
+- Build 122 已由 Windows 本機完成雙平台發布，詳見 [Build 122 發布報告](docs/ALPHA122_RELEASE_REPORT.md)。
 
 ## 版本與建置號
 
 - `version` 採 `X.Y.Z` 十進位格式。Alpha／Beta 的 `0.Y.Z` 中，Y 是重大階段，Z 是相容功能；除錯修訂由尾碼 Build 承擔。到 1.0.0 正式版才恢復標準 SemVer MAJOR.MINOR.PATCH。已發布的版本不得覆寫。
-- `channel` 可為 `alpha`、`beta`、`rc` 或 `stable`。開發版顯示為 `<核心版號>-<channel>.<十進位 Build>`；正式 `stable` 對外僅顯示 `1.0.0` 等標準 SemVer，不附 Build 後綴。內部 Build／Android versionCode 仍維持單調遞增。最新公開版本為 0.6.0-alpha.121。
+- `channel` 可為 `alpha`、`beta`、`rc` 或 `stable`。開發版顯示為 `<核心版號>-<channel>.<十進位 Build>`；正式 `stable` 對外僅顯示 `1.0.0` 等標準 SemVer，不附 Build 後綴。內部 Build／Android versionCode 仍維持單調遞增。最新公開版本為 0.6.1-alpha.122。
 - 每次本機發布從**所有歷史 Release tag（含草稿與相容入口）**及 `historical_build_floor` 取最大 Build，再加一。Build 為跨 Windows／Android 共用、全域唯一且單調遞增的整數；Android `versionCode` 等於 Build，不能重設。`historical_build_floor=80` 是導入本規範前已核實的最大公開 Build／Android versionCode；往後不可調低。
-- 目前公開的 Windows 顯示版本和 Android `versionName` 為 `0.6.0-alpha.121`（Windows 安裝器數值型 `AppVersion` 為 `0.6.0.121`，Android `versionCode=121`）。
-- 共同 Release 使用 `v0.6.0-preview.121`。Windows 首次安裝程式連網取得同版封裝，離線更新包包含相同程式。
+- 目前公開的 Windows 顯示版本和 Android `versionName` 為 `0.6.1-alpha.122`（Windows 安裝器數值型 `AppVersion` 為 `0.6.1.122`，Android `versionCode=122`）。
+- 共同 Release 使用 `v0.6.1-preview.122`。Windows 首次安裝程式連網取得同版封裝，離線更新包包含相同程式。
 - 從 Build 116 起，Android 鏡像使用 `v<version>-android.<Build>`，固定檔名 `Deskonect-Android-preview-v2.apk`，內容與主 APK 完全相同。舊標籤保留歷史紀錄，僅辨識 0.2.0 標籤的更新器可能需手動升級。
 
 ## 發布規則
