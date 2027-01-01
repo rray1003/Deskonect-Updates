@@ -2,7 +2,7 @@
 
 <!-- 下方區塊是本專案版本的唯一設定來源；發布器會解析它。改功能版本時只改此處，Build 號由發布器分配。 -->
 ```deskonect-version
-version=0.4.7
+version=0.5.4
 channel=alpha
 historical_build_floor=80
 ```
@@ -16,17 +16,17 @@ historical_build_floor=80
 - 第三段是**相容功能版本**，相當於原本的 MINOR；新增相容功能時遞增，序列是 `0,1,2,...,9,10,11`，**不使用十六進位**。
 - `-alpha.<Build>`、`-beta.<Build>` 的 Build 是**除錯／修訂版次**，相當於原本的 PATCH；每一次正式發布都由全部歷史 Tag／Release 取最大 Build + 1，跨 Windows／Android 共用，**十進位、不歸零、不重複**。單純除錯／小幅優化不增加第二、第三段，但仍必須增加 Build；新增功能發布也增加 Build。
 - Alpha → Beta 須符合測試與階段驗收條件。正式發布 **1.0.0** 後，恢復標準 MAJOR.MINOR.PATCH 且對外版號不附 Build；Android 內部 versionCode 仍須遞增以維持更新安全性。
-- 目前已公開 `0.4.7-alpha.113`，二進位來源 `e0e7b335712786930cd30d2f8e0b87756e8eaa8e`；共同 `v0.4.7-preview.113`、Android 相容 `v0.2.0-android.113` 已公開。
-- Build 113 已由正式本機雙平台入口發布；後續仍由全部歷史 Tag／Release 最大 Build + 1 分配，不重用。
+- 目前已公開 `0.5.4-alpha.120`，二進位來源 `a42d307aa8142d0ac9f9a3f61157a784cb895b12`。共同發行版 `v0.5.4-preview.120` 為 Latest，Android 鏡像為 `v0.5.4-android.120`。
+- Build 120 已由 Windows 本機完成雙平台發布，詳見 [Build 120 發布報告](docs/ALPHA120_RELEASE_REPORT.md)。
 
 ## 版本與建置號
 
 - `version` 採 `X.Y.Z` 十進位格式。Alpha／Beta 的 `0.Y.Z` 中，Y 是重大階段，Z 是相容功能；除錯修訂由尾碼 Build 承擔。到 1.0.0 正式版才恢復標準 SemVer MAJOR.MINOR.PATCH。已發布的版本不得覆寫。
-- `channel` 可為 `alpha`、`beta`、`rc` 或 `stable`。開發版顯示為 `<核心版號>-<channel>.<十進位 Build>`；正式 `stable` 對外僅顯示 `1.0.0` 等標準 SemVer，不附 Build 後綴。內部 Build／Android versionCode 仍維持單調遞增。最新公開版本為 0.4.7-alpha.113；修正 DNP V3.0 Windows 觀看端可能漏接候選位址的問題。
+- `channel` 可為 `alpha`、`beta`、`rc` 或 `stable`。開發版顯示為 `<核心版號>-<channel>.<十進位 Build>`；正式 `stable` 對外僅顯示 `1.0.0` 等標準 SemVer，不附 Build 後綴。內部 Build／Android versionCode 仍維持單調遞增。最新公開版本為 0.5.4-alpha.120。
 - 每次本機發布從**所有歷史 Release tag（含草稿與相容入口）**及 `historical_build_floor` 取最大 Build，再加一。Build 為跨 Windows／Android 共用、全域唯一且單調遞增的整數；Android `versionCode` 等於 Build，不能重設。`historical_build_floor=80` 是導入本規範前已核實的最大公開 Build／Android versionCode；往後不可調低。
-- 本版完整顯示版號為 `0.4.7-alpha.<Build>`。Windows Setup 的顯示版號、Android `versionName`、兩端主要 Release tag 與主要資產檔名都包含此值；Windows 數值型 `AppVersion` 為 `0.4.7.<Build>`，Android `versionCode=<Build>`。本版使用 `Deskonect-0.4.7-alpha.113-x64.exe` 和 `Deskonect-0.4.7-alpha.113.apk`，實際 Build 由發布器依歷史 tag／Release 分配。
-- 同一 Build 的 Windows x64 與 Android 主要下載檔放在**同一個最新 Release**，標題標明 `Alpha | Windows x64 + Android`，資產檔名分別以 `.exe` 和 `.apk` 區分。為相容已安裝的 Windows 更新器，本版共同 tag 暫用 `v0.4.7-preview.<Build>`；這個 `preview` 是舊更新協定識別字，產品通道仍由 `channel=alpha`、安裝檔版號與 Release 標題明確表示。正式版須先遷移更新協定，再移除此舊 tag 格式。
-- 已安裝的 Android 0.2.0 v2 更新器只辨識 `v0.2.0-android.<Build>` 的固定 APK 檔名，因此升版至 0.3.x 後，仍須發布這個舊版相容標籤和固定 APK 檔名，讓 Build 80～93 可升級。新版 Android 更新器能解析跨 minor 的 `v<version>-preview.<Build>` 共同 Release。Windows 相容資產是內含完整程式的離線更新包，供 App 內顯示下載進度後靜默安裝；第一次手動安裝的主要 Setup 仍是輕量網路安裝殼。兩者安裝同一 Build 的程式。Android 相容 APK 與主要 APK 內容相同。清除仍需使用的相容入口會中斷舊客戶端更新。相容標籤的 0.2.0 只是舊版更新協定識別；新版 APK 的身分、簽章與 versionCode 必須與共同 Release 相同。
+- 目前公開的 Windows 顯示版本和 Android `versionName` 為 `0.5.4-alpha.120`（Windows 安裝器數值型 `AppVersion` 為 `0.5.4.120`，Android `versionCode=120`）。
+- 共同 Release 使用 `v0.5.4-preview.120`。Windows 首次安裝程式連網取得同版封裝，離線更新包包含相同程式。
+- 從 Build 116 起，Android 鏡像使用 `v<version>-android.<Build>`，固定檔名 `Deskonect-Android-preview-v2.apk`，內容與主 APK 完全相同。舊標籤保留歷史紀錄，僅辨識 0.2.0 標籤的更新器可能需手動升級。
 
 ## 發布規則
 
@@ -37,6 +37,11 @@ historical_build_floor=80
 5. 舊 Release 的 tag 保留於 GitHub；撤下舊公開下載前，已把全部舊 Release 標題、時間、說明及資產雜湊歸檔在 `docs/RELEASE_ARCHIVE_PRE_ALPHA82.json`。最新共同 Release 和仍需供舊 Android v2 更新的相容入口維持公開，不得刪除簽章金鑰。
 
 這套規範的驗收與操作證據見 `docs/RELEASE_PROCESS.md`。版本慣例參考 [SemVer 2.0.0](https://semver.org/)。
+
+## 手機版更新日誌
+
+- 每版由 ChatGPT 在發布準備時核對實際變更，親自用繁體中文撰寫一段更新原因，說明使用者遇到的問題或需求及本次更新目的。在公開與私人日誌的版本標題下加入 `- 更新原因：正文`，同步至手機內建日誌。手機直接顯示正文，省略空分類。發布前核對原因與版本逐一對應。
+- 手機只保留當期大版本。1.0 前按 0.x 分組，1.0 起按主版號分組。跨大版本時刪除 release_notes.dart 內上一系列的全部日誌，更新 _previousVersion，僅留前一版號供首筆引用。同步調整內建版本上限和測試。GitHub 歷史歸檔另依下節保存。
 
 ## 逐版更新日誌（自 Build 82 起）
 
